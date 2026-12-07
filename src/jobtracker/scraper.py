@@ -79,12 +79,12 @@ def parse_card(card: LexborNode, page_url: str) -> dict | None:
     }
 
 
-def parse_total(parser: LexborHTMLParser) -> int | None:
-    """Read the number from 'Našli jsme 5 541 nabídek'."""
-    if parser.body is None:
-        return None
-    match = TOTAL_RE.search(clean(parser.body.text(separator=" ")))
-    return to_int(match.group(1)) if match else None
+# def parse_total(parser: LexborHTMLParser) -> int | None:
+#    """Read the number from 'Našli jsme 5 541 nabídek'."""
+#    if parser.body is None:
+#        return None
+#    match = TOTAL_RE.search(clean(parser.body.text(separator=" ")))
+#    return to_int(match.group(1)) if match else None
 
 
 def main() -> None:
@@ -112,7 +112,7 @@ def main() -> None:
                 print(f"Page 1 came from {page_url}")
                 for job in jobs[:3]:  # show a few results so you can check the parsing
                     print(json.dumps(job, ensure_ascii=False, indent=2))
-                total_reported = parse_total(parser)
+                # total_reported = parse_total(parser)
                 if total_reported and jobs:
                     last_page = math.ceil(total_reported / len(jobs))
                     print(f"jobs.cz reports {total_reported} jobs -> {last_page} pages")
