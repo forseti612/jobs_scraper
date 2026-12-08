@@ -2,9 +2,12 @@ import json
 import sqlite3
 from pathlib import Path
 
+# script uploades the json object into a relational database
+
 DB_PATH = Path("data/jobs.db")
 JSONL_DIR = Path("data/jobs")
 
+# this creates the database objects on the first run (skipped if already exists)
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS jobs (
     id          TEXT PRIMARY KEY,
@@ -35,6 +38,7 @@ SELECT
 FROM jobs;
 """
 
+# updates the tables after each new scrape (the excluded part may not be hundred percent safe like this, it just overwrites)
 UPSERT_JOB = """
 INSERT INTO jobs (id, title, url, employer, salary_text, salary_min, salary_max, first_seen, last_seen)
 VALUES (:id, :title, :url, :employer, :salary_text, :salary_min, :salary_max, :day, :day)
@@ -49,9 +53,9 @@ ON CONFLICT(id) DO UPDATE SET
     last_seen   = max(last_seen, excluded.last_seen)
 """
 
-
+# inserts the json object into database objects (logic)
 def load_day(conn: sqlite3.Connection, path: Path) -> int:
-    """Load one day's JSONL file. The file name is the date: 2026-12-07.jsonl"""
+    """Load one day's JSONL file. The file name is the date, e.g. 2026-12-07.jsonl"""
     day = path.stem
     count = 0   
     with path.open(encoding="utf-8") as f:
@@ -63,16 +67,16 @@ def load_day(conn: sqlite3.Connection, path: Path) -> int:
     conn.execute("INSERT OR REPLACE INTO scrape_days (date, jobs_seen) VALUES (?, ?)", (day, count))
     return count
 
-
+# executes the above logic
 def main() -> None:
     conn = sqlite3.connect(DB_PATH)
     conn.executescript(SCHEMA)
-    loaded = {row[0] for row in conn.execute("SELECT date FROM scrape_days")}
+    loaded = {row[0] for row in conn.execute("SELECT date FROM scrape_days")} # checks what dates are already in the database and loads thos which are not there (safer this way if we want to start with multiple already saved but not loaded files, if it runs each day it just loads the new one)
 
-    for path in sorted(JSONL_DIR.glob("*.jsonl")):  # oldest first
+    for path in sorted(JSONL_DIR.glob("*.jsonl")):  # oldest first if there are multiple
         if path.stem in loaded:
             continue
-        with conn:  # one transaction per day: all of it is saved, or none
+        with conn:
             count = load_day(conn, path)
         print(f"Loaded {path.name}: {count} jobs")
 
