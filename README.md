@@ -18,7 +18,7 @@ SMTP_USER - email address sending the email <br>
 SMTP_PASSWORD - application password (differs from classical password) <br>
 EMAIL_TO - email address receiving the email <br> <br>
 
-Entity-relationship diagram for the database (lives in AWS, but the script automatically creates it on the first run): <br>
+Entity-relationship diagram of the database (lives in AWS, but the script automatically creates it on the first run): <br>
 
 <p align="center">
   <img src="docs/images/jobtracker_erd.png" alt="Database schema (ERD)" width="700">
