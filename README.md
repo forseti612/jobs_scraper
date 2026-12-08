@@ -9,7 +9,7 @@ init.py runs the following: <br>
 
 1) scraper.py - scrapes all job offers at jobs.cz (currently set to Prague only) and saves them into a json object under the current date (meant to be run daily) <br>
 2) db.py - uploads the json data into a relational databse (see below) <br>
-3) classify.py - an ai agent (uses Anthropic other ai may need adjustments) decides which offer is relevant based on desription in profile.md, first a shortlist is created based on listing heading, then all the jobs are opened and the ai scores each job offer 0-100 based on relevancy <br>
+3) classify.py - an ai model (it sends a prompt via an api, uses Anthropic other ai may need adjustments) decides which offer is relevant based on desription in profile.md, first a shortlist is created based on listing headings, then all the shortlisted jobs are opened (the page with more details) and the ai scores each job offer 0-100 based on relevancy <br>
 4) notify.py - an email is sent with offers ai deems relevant for the user, ordered based on the score <br> <br>
 
 Following variables need to be defined (I use .env file, one setting per line, e.g. "NAME=value", same folder level as profile.md): <br> <br>
@@ -45,11 +45,12 @@ Občas se načte nový design jobsu občas starý (v AWS to rn není z nějakéh
 
 Asi celkově double checknout ty idčka z jobsu, aby nebyly reusovany časem a možna dělat radši vlastní <br>
 
-layout could be moved from SIGHTINGS table to SCRAPE_DAYS table <br>
+layout could be moved from SIGHTINGS table to SCRAPE_DAYS table (every day is old or new design) <br>
+
+shortlist jobu je až moc konzervativní, spotřebuje moc tokenu <br>
 
 <div id="header" align="center">
   <h2>To also check:</h2>
 </div>
 scoring aby se děl jen jednou <br>
 co se děje když přibude nova nabidka detailne checknout <br>
-no longer listed could be last_seen < todays date
