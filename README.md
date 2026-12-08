@@ -45,6 +45,8 @@ Občas se načte nový design jobsu občas starý (v AWS to rn není z nějakéh
 
 Asi celkově double checknout ty idčka z jobsu, aby nebyly reusovany časem a možna dělat radši vlastní <br>
 
+layout could be moved from SIGHTINGS table to SCRAPE_DAYS table <br>
+
 <div id="header" align="center">
   <h2>To also check:</h2>
 </div>
