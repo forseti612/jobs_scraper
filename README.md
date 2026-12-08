@@ -3,9 +3,9 @@
   <h1>Scraper of jobs.cz</h1>
 </div>
 
-The following scripts scrape and save job offers from jobs.cz. It is intended to be run daily, I have it running on a Linux server rented from AWS. <br> <br>
+The following scripts scrape and save job offers from jobs.cz. It is intended to be run daily, I have it running on a Linux server rented from AWS. <br>
 
-init.py runs the following: <br> <br>
+init.py runs the following: <br>
 
 1) scraper.py - scrapes all job offers at jobs.cz (currently set to Prague only) and saves them into a json object under the current date (meant to be run daily) <br>
 2) db.py - uploads the json data into a relational databse (see below) <br>
