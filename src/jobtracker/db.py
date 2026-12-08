@@ -53,7 +53,7 @@ ON CONFLICT(id) DO UPDATE SET
 def load_day(conn: sqlite3.Connection, path: Path) -> int:
     """Load one day's JSONL file. The file name is the date: 2026-12-07.jsonl"""
     day = path.stem
-    count = 0
+    count = 0   
     with path.open(encoding="utf-8") as f:
         for line in f:
             job = json.loads(line)
