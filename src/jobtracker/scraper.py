@@ -12,8 +12,8 @@ from jobtracker.config import PROJECT_ROOT
 
 # script web scrapes the jobs.cz page and save resulting job offers found into json object
 
-BASE_URL = "https://www.jobs.cz/prace/praha/"  # Prague only
-HEADERS = {"User-Agent": "jobtracker (personal project; contact: your@email.cz)"}
+BASE_URL = "https://beta.jobs.cz/prace/praha/"  # Prague only
+HEADERS = {"User-Agent": "jobtracker"}
 MAX_PAGES = 1000  # safety limit so we do not loop forever
 DELAY_SECONDS = 1
 
