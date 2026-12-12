@@ -21,7 +21,7 @@ MAX_AD_CHARS = 15_000  # cut very long ads to keep cost down
 # table that saves the ai decisions and ratings
 RATINGS_SCHEMA = """
 CREATE TABLE IF NOT EXISTS job_ratings (
-    job_id          TEXT NOT NULL REFERENCES jobs(id),
+    job_id          TEXT NOT NULL REFERENCES jobs(job_id),
     stage           TEXT NOT NULL,  -- 'screen' or 'detail'
     relevant        INTEGER NOT NULL,
     score           INTEGER,
@@ -91,7 +91,7 @@ def now() -> str:
 
 def screen(conn, client, settings, profile: str, version: str) -> None:
     rows = conn.execute("""
-        SELECT id, title, employer, salary_text FROM jobs
+        SELECT job_id, title, employer, salary_text FROM jobs
         WHERE last_seen = (SELECT max(date) FROM scrape_days)
           AND id NOT IN (SELECT job_id FROM job_ratings WHERE stage = 'screen')
     """).fetchall() # gets all jobs needing screening (if one already exists its reused)
@@ -126,11 +126,11 @@ def fetch_ad_text(http: httpx.Client, url: str) -> str:
 
 def check_details(conn, client, settings, profile: str, version: str) -> None:
     rows = conn.execute("""
-        SELECT j.id, j.title, j.employer, j.salary_text, j.url
+        SELECT j.job_id, j.title, j.employer, j.salary_text, j.url
         FROM jobs j
-        JOIN job_ratings s ON s.job_id = j.id AND s.stage = 'screen' AND s.relevant = 1
+        JOIN job_ratings s ON s.job_id = j.job_id AND s.stage = 'screen' AND s.relevant = 1
         WHERE j.last_seen = (SELECT max(date) FROM scrape_days)
-          AND j.id NOT IN (SELECT job_id FROM job_ratings WHERE stage = 'detail')
+          AND j.job_id NOT IN (SELECT job_id FROM job_ratings WHERE stage = 'detail')
     """).fetchall() # get all relevant offers
     print(f"Reading {len(rows)} full listings")
     system = f"{DETAIL_INSTRUCTIONS}\n\n# Profile\n{profile}"
