@@ -10,7 +10,7 @@ JSONL_DIR = Path("data/jobs")
 # this creates the database objects on the first run (skipped if already exists)
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS jobs (
-    id          TEXT PRIMARY KEY,
+    job_id          TEXT PRIMARY KEY,
     title       TEXT,
     url         TEXT,
     employer    TEXT,
@@ -21,7 +21,7 @@ CREATE TABLE IF NOT EXISTS jobs (
     last_seen   TEXT NOT NULL
 );
 CREATE TABLE IF NOT EXISTS sightings (
-    job_id TEXT NOT NULL REFERENCES jobs(id),
+    job_id TEXT NOT NULL REFERENCES jobs(job_id),
     date   TEXT NOT NULL,
     PRIMARY KEY (job_id, date)
 );
@@ -40,9 +40,9 @@ FROM jobs;
 
 # updates the tables after each new scrape (the excluded part may not be hundred percent safe like this, it just overwrites)
 UPSERT_JOB = """
-INSERT INTO jobs (id, title, url, employer, salary_text, salary_min, salary_max, first_seen, last_seen)
+INSERT INTO jobs (job_id, title, url, employer, salary_text, salary_min, salary_max, first_seen, last_seen)
 VALUES (:id, :title, :url, :employer, :salary_text, :salary_min, :salary_max, :day, :day)
-ON CONFLICT(id) DO UPDATE SET
+ON CONFLICT(job_id) DO UPDATE SET
     title       = excluded.title,
     url         = excluded.url,
     employer    = excluded.employer,
