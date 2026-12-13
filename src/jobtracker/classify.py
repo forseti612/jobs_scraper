@@ -93,7 +93,7 @@ def screen(conn, client, settings, profile: str, version: str) -> None:
     rows = conn.execute("""
         SELECT job_id, title, employer, salary_text FROM jobs
         WHERE last_seen = (SELECT max(date) FROM scrape_days)
-          AND id NOT IN (SELECT job_id FROM job_ratings WHERE stage = 'screen')
+          AND job_id NOT IN (SELECT job_id FROM job_ratings WHERE stage = 'screen')
     """).fetchall() # gets all jobs needing screening (if one already exists its reused)
     print(f"Screening {len(rows)} new jobs")
     system = f"{SCREEN_INSTRUCTIONS}\n\n# Profile\n{profile}" # builds the prompt
